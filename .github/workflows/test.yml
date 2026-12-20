@@ -31,14 +31,19 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Taps this repository as bbotella/tap, resetting it to the commit
+      # under test.
+      - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # main
+      # So a formula to test goes into the tap afterwards.
       - if: inputs.formula-artifact != ''
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ inputs.formula-artifact }}
-          path: Formula
-      # Taps this checkout as bbotella/tap, so the formula is tested as it
-      # stands in the working tree.
-      - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # main
+          path: ${{ runner.temp }}/formula
+      - if: inputs.formula-artifact != ''
+        run: |
+          cp "$RUNNER_TEMP/formula/nemo.rb" "$(brew --repo bbotella/tap)/Formula/nemo.rb"
+          grep -m1 'releases/download' "$(brew --repo bbotella/tap)/Formula/nemo.rb"
       - run: brew install bbotella/tap/nemo
       - run: brew test bbotella/tap/nemo
       - run: brew audit --strict --online bbotella/tap/nemo
