@@ -1,0 +1,45 @@
+name: Test
+
+# Installs the formula on every platform it supports, runs its test and
+# audits it. The update workflow calls this with a freshly generated formula,
+# passed as an artifact, before committing it.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+    inputs:
+      formula-artifact:
+        description: an artifact holding nemo.rb, to test in place of Formula/nemo.rb
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - if: inputs.formula-artifact != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ inputs.formula-artifact }}
+          path: Formula
+      # Taps this checkout as bbotella/tap, so the formula is tested as it
+      # stands in the working tree.
+      - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # main
+      - run: brew install bbotella/tap/nemo
+      - run: brew test bbotella/tap/nemo
+      - run: brew audit --strict --online bbotella/tap/nemo
+      - run: nemo version
