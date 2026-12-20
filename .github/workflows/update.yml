@@ -2,8 +2,7 @@ name: Update
 
 # Looks for a new nemo release every hour. When there is one, regenerates
 # Formula/nemo.rb with tools/release/formula.sh from the nemo repository's
-# main branch, tests
-# it on every platform, and commits it.
+# main branch, tests it on every platform, and commits it.
 
 on:
   schedule:
