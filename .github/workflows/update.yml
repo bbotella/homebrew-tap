@@ -1,7 +1,8 @@
 name: Update
 
 # Looks for a new nemo release every hour. When there is one, regenerates
-# Formula/nemo.rb with the nemo repository's tools/release/formula.sh, tests
+# Formula/nemo.rb with tools/release/formula.sh from the nemo repository's
+# main branch, tests
 # it on every platform, and commits it.
 
 on:
@@ -36,8 +37,8 @@ jobs:
       - if: steps.check.outputs.tag != ''
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # main's formula.sh, which also serves releases made before it.
           repository: bbotella/NemoTerminal
-          ref: ${{ steps.check.outputs.tag }}
           path: nemo
           persist-credentials: false
       - if: steps.check.outputs.tag != ''
