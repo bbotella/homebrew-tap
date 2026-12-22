@@ -9,20 +9,20 @@ class Nemo < Formula
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/bbotella/NemoTerminal/releases/download/v0.5.0/nemo-0.5.0-darwin-arm64.tar.gz"
-      sha256 "db27dd4c667b2f06ef16d2faf779293991b71810293f6a735d0902ba93d741ca"
+      url "https://github.com/bbotella/NemoTerminal/releases/download/v0.6.0/nemo-0.6.0-darwin-arm64.tar.gz"
+      sha256 "da08ca0fb2a083afc7356e3e3a2266d09849af7a15159f9f7613d4058806edcf"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/bbotella/NemoTerminal/releases/download/v0.5.0/nemo-0.5.0-linux-amd64.tar.gz"
-      sha256 "507d6ba452305085b8f3b9feac811eefd15918609dcb976154195913e6d852d4"
+      url "https://github.com/bbotella/NemoTerminal/releases/download/v0.6.0/nemo-0.6.0-linux-amd64.tar.gz"
+      sha256 "896bb9f84d80a64fe8823e2ba07d15661dac046364f210eb432e2f42df35fafe"
     end
 
     on_arm do
-      url "https://github.com/bbotella/NemoTerminal/releases/download/v0.5.0/nemo-0.5.0-linux-arm64.tar.gz"
-      sha256 "45ac12f2d4782b3a12308002006f0efa6c66ac6cf75d4047f3737d1eaf36873e"
+      url "https://github.com/bbotella/NemoTerminal/releases/download/v0.6.0/nemo-0.6.0-linux-arm64.tar.gz"
+      sha256 "1bec90f5718eeedef542f1cbc2021ed87f0ff7c5603353a0baab9bb7897eac3f"
     end
   end
 
